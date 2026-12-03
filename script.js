@@ -10,6 +10,16 @@ function setLang(lang) {
     });
 }
 
+window.setLanguage = setLang;
+
+document.addEventListener("click", function(event) {
+    const button = event.target?.closest?.("button[data-set-lang]");
+    if (!button) return;
+
+    const lang = button.getAttribute("data-set-lang");
+    if (["en", "zh", "ru"].includes(lang)) setLang(lang);
+});
+
 document.addEventListener("DOMContentLoaded", function() {
     var savedLang = localStorage.getItem("siteLang") || "zh";
     setLang(savedLang);
