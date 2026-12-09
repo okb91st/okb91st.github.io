@@ -43,7 +43,7 @@ function loadAllBlueprints() {
         loadJSON("data/soviet-ww2-smg.json"),
         loadJSON("data/soviet-ww2-bar.json"),
         loadJSON("data/t5455-armored.json"),
-        loadJSON("data/1464d-series.json?v=2605-2"),
+        loadJSON("data/1464d-series.json?v=2605-3"),
         loadJSON("data/pr1124-series.json"),
         loadJSON("data/1447S-series.json"),
         loadJSON("data/redarmy1940-infantry-production.json"),
@@ -67,7 +67,7 @@ function loadProjectFromJSON() {
             document.getElementById("name-zh").textContent = p.name.zh;
             document.getElementById("name-ru").textContent = p.name.ru;
 
-            document.getElementById("cover-image").src = p.coverImage;
+            if (p.coverImage) document.getElementById("cover-image").src = p.coverImage;
 
             document.getElementById("status-en").textContent = p.status.en;
             document.getElementById("status-zh").textContent = p.status.zh;

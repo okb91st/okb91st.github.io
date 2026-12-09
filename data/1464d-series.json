@@ -53,5 +53,113 @@
         "pdfPath": "/files/1-464D-83-brown-version-of-2605.pdf"
       }
     }
+  },
+  {
+    "id": "1464d84white",
+    "name": {
+      "en": "1-464D-84 Residential Building Paper Model",
+      "zh": "1-464D-84 住宅楼纸模项目",
+      "ru": "Бумажная модель жилого дома серии 1-464Д-84"
+    },
+    "status": {
+      "en": "Complete",
+      "zh": "完成",
+      "ru": "Завершено"
+    },
+    "scale": "1:200",
+    "category": {
+      "en": "Residential Building / Paper Model",
+      "zh": "居住建筑 / 纸模",
+      "ru": "Жилое здание / бумажная модель"
+    },
+    "affiliation": {
+      "en": "Soviet Civilian Systems",
+      "zh": "苏联民生系统",
+      "ru": "Советские гражданские системы"
+    },
+    "focus": {
+      "en": "Archive preparation",
+      "zh": "档案整理",
+      "ru": "Подготовка архива"
+    },
+    "description": {
+      "en": "A 1:200 scale paper model of the nine-storey 1-464D-84 large-panel residential building, with 4 sections and 144 apartments.",
+      "zh": "1:200 比例的 1-464D-84 预制板住宅楼纸模。原型为九层、4 个单元、144 户。",
+      "ru": "Бумажная модель девятиэтажного крупнопанельного дома 1-464Д-84 в масштабе 1:200. В доме 4 секции и 144 квартиры."
+    },
+    "notes": {
+      "en": "This model is archived as part of the OKB-91 Soviet civilian building collection.",
+      "zh": "本项目作为OKB-91苏联民用建筑档案中的住宅建筑项目记录。",
+      "ru": "Эта модель включена в коллекцию советских гражданских зданий архива ОКБ-91."
+    },
+    "document": "1-464D-84-white-version-of-2605.pdf",
+    "documentType": {
+      "en": "Paper Model Layout",
+      "zh": "纸模展开图",
+      "ru": "Развёртка бумажной модели"
+    },
+    "versionCode": "2605",
+    "pdfPath": "/files/1-464D-84-white-version-of-2605.pdf",
+    "pdfVariants": {
+      "brown": {
+        "document": "1-464D-84-brown-version-of-2605.pdf",
+        "versionCode": "2605",
+        "pdfPath": "/files/1-464D-84-brown-version-of-2605.pdf"
+      }
+    }
+  },
+  {
+    "id": "1464d85white",
+    "name": {
+      "en": "1-464D-85 Residential Building Paper Model",
+      "zh": "1-464D-85 住宅楼纸模项目",
+      "ru": "Бумажная модель жилого дома серии 1-464Д-85"
+    },
+    "status": {
+      "en": "Complete",
+      "zh": "完成",
+      "ru": "Завершено"
+    },
+    "scale": "1:200",
+    "category": {
+      "en": "Residential Building / Paper Model",
+      "zh": "居住建筑 / 纸模",
+      "ru": "Жилое здание / бумажная модель"
+    },
+    "affiliation": {
+      "en": "Soviet Civilian Systems",
+      "zh": "苏联民生系统",
+      "ru": "Советские гражданские системы"
+    },
+    "focus": {
+      "en": "Archive preparation",
+      "zh": "档案整理",
+      "ru": "Подготовка архива"
+    },
+    "description": {
+      "en": "A 1:200 scale paper model of the nine-storey 1-464D-85 large-panel residential building, with 6 sections and 216 apartments.",
+      "zh": "1:200 比例的 1-464D-85 预制板住宅楼纸模。原型为九层、6 个单元、216 户。",
+      "ru": "Бумажная модель девятиэтажного крупнопанельного дома 1-464Д-85 в масштабе 1:200. В доме 6 секций и 216 квартир."
+    },
+    "notes": {
+      "en": "This model is archived as part of the OKB-91 Soviet civilian building collection.",
+      "zh": "本项目作为OKB-91苏联民用建筑档案中的住宅建筑项目记录。",
+      "ru": "Эта модель включена в коллекцию советских гражданских зданий архива ОКБ-91."
+    },
+    "document": "1-464D-85-white-version-of-2605.pdf",
+    "documentType": {
+      "en": "Paper Model Layout",
+      "zh": "纸模展开图",
+      "ru": "Развёртка бумажной модели"
+    },
+    "versionCode": "2605",
+    "pdfPath": "/files/1-464D-85-white-version-of-2605.pdf",
+    "pdfVariants": {
+      "brown": {
+        "document": "1-464D-85-brown-version-of-2605.pdf",
+        "versionCode": "2605",
+        "pdfPath": "/files/1-464D-85-brown-version-of-2605.pdf"
+      }
+    }
   }
 ]
