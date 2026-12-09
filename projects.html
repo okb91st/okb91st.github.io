@@ -1,32 +1,108 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects - OKB-91</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style-v2.css">
+    <style>
+        #project-list { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+        #project-list .project { min-width: 0; padding: 20px; background: var(--panel); border: 1px solid var(--border-soft); border-radius: var(--radius-medium); }
+        #project-list .project h2 { margin: 0 0 12px; font-size: 22px; overflow-wrap: anywhere; }
+        #project-list .project h2 a { color: var(--accent); }
+        #project-list .project p { color: var(--text-secondary); line-height: 1.5; }
+    </style>
 </head>
 
 <body>
+<header class="site-header">
 
-<div class="nav">
-    <a href="/index.html">Home</a>
-    <a href="/projects.html">Projects</a>
-    <a href="/archives/main-archives.html" class="active">Archives</a>
-    <a href="/about.html">About</a>
+    <div class="nav">
 
-    <button onclick="setLang('en')">EN</button>
-    <button onclick="setLang('zh')">中文</button>
-    <button onclick="setLang('ru')">RU</button>
-</div>
+        <a class="brand" href="/index.html">
 
-<div class="content">
-    <h1 data-lang="en">Projects</h1>
-    <h1 data-lang="zh" style="display:none;">项目</h1>
-    <h1 data-lang="ru" style="display:none;">Проекты</h1>
+            <div class="brand-mark">★</div>
 
+            <div class="brand-text">
+
+                <div class="brand-name">
+                    OKB-91
+                </div>
+
+                <div class="brand-subtitle">
+                    SOVIET & EASTERN BLOC ARCHIVE
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <nav class="main-nav" aria-label="Main navigation">
+
+            <a href="/index.html">
+                Home
+            </a>
+
+            <a href="/projects.html" class="active" aria-current="page">
+                Projects
+            </a>
+
+            <a href="/archives/main-archives.html">
+                Archives
+            </a>
+
+            <a href="/about.html">
+                About
+            </a>
+
+        </nav>
+
+
+        <div class="language-switcher">
+
+            <button type="button" data-set-lang="en">
+                EN
+            </button>
+
+            <button type="button" data-set-lang="zh">
+                中文
+            </button>
+
+            <button type="button" data-set-lang="ru">
+                RU
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="archive-page">
+    <header class="directory-heading">
+        <h1 class="directory-title"><span data-lang="en" style="display:none;">Projects</span><span data-lang="zh">项目</span><span data-lang="ru" style="display:none;">Проекты</span></h1>
+    </header>
     <div id="project-list"></div>
-</div>
+</main>
 
-<script src="script.js"></script>
+<footer class="site-footer">
 
+    <div class="footer-content">
+        OKB-91 · ARCHIVE SYSTEM
+    </div>
+
+</footer>
+<script src="/script.js"></script>
+<script>
+    function updateDocumentLanguage() {
+        document.documentElement.lang = ["en", "zh", "ru"].includes(localStorage.getItem("siteLang"))
+            ? localStorage.getItem("siteLang") : "zh";
+    }
+    document.addEventListener("DOMContentLoaded", updateDocumentLanguage);
+    document.addEventListener("click", function (event) {
+        if (event.target.closest("button[data-set-lang]")) updateDocumentLanguage();
+    });
+</script>
 </body>
 </html>

@@ -1,47 +1,112 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OKB-91</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style-v2.css">
 </head>
 
 <body>
+<header class="site-header">
 
-<!-- Navigation -->
-<div class="nav">
-    <a href="index.html" class="active">Home</a>
-    <a href="projects.html">Projects</a>
-    <a href="/archives/main-archives.html">Archives</a>
-    <a href="about.html">About</a>
+    <div class="nav">
 
-    <!-- 语言按钮 -->
-    <button onclick="setLang('en')">EN</button>
-    <button onclick="setLang('zh')">中文</button>
-    <button onclick="setLang('ru')">RU</button>
-</div>
+        <a class="brand" href="/index.html">
 
-<!-- Content -->
-<div class="content">
+            <div class="brand-mark">★</div>
 
-    <!-- 标题 -->
-    <h1 data-lang="zh">共和国联盟第91设计局</h1>
-    <h1 data-lang="en" style="display:none;">Design Bureau No.91</h1>
-    <h1 data-lang="ru" style="display:none;">ОКБ-91 Союза</h1>
+            <div class="brand-text">
 
-    <!-- 副标题 -->
-    <p data-lang="en">OKB-91</p>
-    <p data-lang="zh" style="display:none;">OKB-91</p>
-    <p data-lang="ru" style="display:none;">ОКБ-91</p>
+                <div class="brand-name">
+                    OKB-91
+                </div>
 
-    <!-- 状态 -->
-    <p data-lang="en">System Status: ONLINE</p>
-    <p data-lang="zh" style="display:none;">系统状态：运行中</p>
-    <p data-lang="ru" style="display:none;">Состояние системы: АКТИВНА</p>
+                <div class="brand-subtitle">
+                    SOVIET & EASTERN BLOC ARCHIVE
+                </div>
 
-</div>
+            </div>
 
-<!-- JS -->
-<script src="script.js"></script>
+        </a>
 
+
+        <nav class="main-nav" aria-label="Main navigation">
+
+            <a href="/index.html" class="active" aria-current="page">
+                Home
+            </a>
+
+            <a href="/projects.html">
+                Projects
+            </a>
+
+            <a href="/archives/main-archives.html">
+                Archives
+            </a>
+
+            <a href="/about.html">
+                About
+            </a>
+
+        </nav>
+
+
+        <div class="language-switcher">
+
+            <button type="button" data-set-lang="en">
+                EN
+            </button>
+
+            <button type="button" data-set-lang="zh">
+                中文
+            </button>
+
+            <button type="button" data-set-lang="ru">
+                RU
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="archive-page">
+    <header class="directory-heading">
+        <div class="directory-label">OKB-91</div>
+        <h1 class="directory-title"><span data-lang="en" style="display:none;">Design Bureau No.91</span><span data-lang="zh">共和国联盟第91设计局</span><span data-lang="ru" style="display:none;">ОКБ-91 Союза</span></h1>
+        <p class="directory-description"><span data-lang="en" style="display:none;">System Status: ONLINE</span><span data-lang="zh">系统状态：运行中</span><span data-lang="ru" style="display:none;">Состояние системы: АКТИВНА</span></p>
+    </header>
+
+    <section class="archive-section" id="news" aria-labelledby="news-title">
+        <div class="archive-section-header">
+            <div class="archive-section-icon" aria-hidden="true">▤</div>
+            <div>
+                <h2 class="archive-section-title" id="news-title"><span data-lang="en" style="display:none;">News</span><span data-lang="zh">新闻</span><span data-lang="ru" style="display:none;">Новости</span></h2>
+                <p class="archive-section-description"><span data-lang="en" style="display:none;">No announcements yet.</span><span data-lang="zh">暂无公告。</span><span data-lang="ru" style="display:none;">Пока нет объявлений.</span></p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+
+    <div class="footer-content">
+        OKB-91 · ARCHIVE SYSTEM
+    </div>
+
+</footer>
+<script src="/script.js"></script>
+<script>
+    function updateDocumentLanguage() {
+        document.documentElement.lang = ["en", "zh", "ru"].includes(localStorage.getItem("siteLang"))
+            ? localStorage.getItem("siteLang") : "zh";
+    }
+    document.addEventListener("DOMContentLoaded", updateDocumentLanguage);
+    document.addEventListener("click", function (event) {
+        if (event.target.closest("button[data-set-lang]")) updateDocumentLanguage();
+    });
+</script>
 </body>
 </html>
