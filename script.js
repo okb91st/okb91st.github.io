@@ -43,7 +43,7 @@ function loadAllBlueprints() {
         loadJSON("data/soviet-ww2-smg.json"),
         loadJSON("data/soviet-ww2-bar.json"),
         loadJSON("data/t5455-armored.json"),
-        loadJSON("data/1464d-series.json"),
+        loadJSON("data/1464d-series.json?v=2605-2"),
         loadJSON("data/pr1124-series.json"),
         loadJSON("data/1447S-series.json"),
         loadJSON("data/redarmy1940-infantry-production.json"),
@@ -111,10 +111,12 @@ function loadProjectFromJSON() {
                 const current = key === "brown" && alternatives.brown?.pdfPath ? alternatives.brown : p;
                 document.getElementById("document").textContent = current.document;
                 document.getElementById("version-code").textContent = current.versionCode;
-                document.getElementById("pdf-link").href = current.pdfPath;
-                document.getElementById("pdf-preview").src = current.pdfPath;
+                const path = current === p && alternatives.brown?.pdfPath
+                    ? current.pdfPath + "?v=2605-2" : current.pdfPath;
+                document.getElementById("pdf-link").href = path;
+                document.getElementById("pdf-preview").src = path;
                 if (download && enabled.length > 1) {
-                    download.href = current.pdfPath;
+                    download.href = path;
                     download.download = current.document;
                     download.hidden = false;
                 }
