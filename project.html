@@ -13,6 +13,8 @@
         .project-detail > hr { border: 0; border-top: 1px solid var(--border); margin: 26px 0; }
         .project-detail a { color: var(--accent); text-decoration: underline; }
         .project-cover { width: min(100%, 900px); height: auto; display: block; margin: 0 auto 24px; border: 1px solid var(--border-soft); border-radius: var(--radius-medium); }
+        .project-cover[aria-describedby="cover-caption"] { margin-bottom: 6px; }
+        .project-cover-caption { margin: 0 0 24px; text-align: center; font-size: 0.875rem; }
         .project-cover:not([src]) { display: none; }
         .project-preview { display: block; width: 100%; height: clamp(22rem, 78vh, 45rem); border: 1px solid var(--border-soft); border-radius: var(--radius-medium); }
         .project-variants { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
@@ -96,6 +98,11 @@
     </header>
 
     <img id="cover-image" class="project-cover" alt="Project cover">
+    <p id="cover-caption" class="project-cover-caption" hidden>
+        <span id="cover-caption-en" data-lang="en" style="display:none;"></span>
+        <span id="cover-caption-zh" data-lang="zh"></span>
+        <span id="cover-caption-ru" data-lang="ru" style="display:none;"></span>
+    </p>
 
     <p><strong>Status:</strong>
         <span id="status-en" data-lang="en"></span>
@@ -184,7 +191,7 @@
     </div>
 
 </footer>
-<script src="/script.js?v=1464d-2605-3"></script>
+<script src="/script.js?v=1464d-2605-4"></script>
 <script>
     function updateDocumentLanguage() {
         document.documentElement.lang = ["en", "zh", "ru"].includes(localStorage.getItem("siteLang"))

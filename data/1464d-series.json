@@ -106,6 +106,12 @@
         "versionCode": "2605",
         "pdfPath": "/files/1-464D-84-brown-version-of-2605.pdf"
       }
+    },
+    "coverImage": "/images/1-464D-83-cover.png",
+    "coverCaption": {
+      "en": "Reference image: 1-464D-83 paper model",
+      "zh": "83 型纸模参考图",
+      "ru": "Для справки: бумажная модель 1-464Д-83"
     }
   },
   {
@@ -160,6 +166,12 @@
         "versionCode": "2605",
         "pdfPath": "/files/1-464D-85-brown-version-of-2605.pdf"
       }
+    },
+    "coverImage": "/images/1-464D-83-cover.png",
+    "coverCaption": {
+      "en": "Reference image: 1-464D-83 paper model",
+      "zh": "83 型纸模参考图",
+      "ru": "Для справки: бумажная модель 1-464Д-83"
     }
   }
 ]

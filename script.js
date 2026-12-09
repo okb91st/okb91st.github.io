@@ -43,7 +43,7 @@ function loadAllBlueprints() {
         loadJSON("data/soviet-ww2-smg.json"),
         loadJSON("data/soviet-ww2-bar.json"),
         loadJSON("data/t5455-armored.json"),
-        loadJSON("data/1464d-series.json?v=2605-3"),
+        loadJSON("data/1464d-series.json?v=2605-4"),
         loadJSON("data/pr1124-series.json"),
         loadJSON("data/1447S-series.json"),
         loadJSON("data/redarmy1940-infantry-production.json"),
@@ -67,7 +67,17 @@ function loadProjectFromJSON() {
             document.getElementById("name-zh").textContent = p.name.zh;
             document.getElementById("name-ru").textContent = p.name.ru;
 
-            if (p.coverImage) document.getElementById("cover-image").src = p.coverImage;
+            const cover = document.getElementById("cover-image");
+            if (p.coverImage) cover.src = p.coverImage;
+
+            const caption = document.getElementById("cover-caption");
+            if (p.coverImage && p.coverCaption && caption) {
+                for (const lang of ["en", "zh", "ru"]) {
+                    document.getElementById("cover-caption-" + lang).textContent = p.coverCaption[lang];
+                }
+                cover.setAttribute("aria-describedby", caption.id);
+                caption.hidden = false;
+            }
 
             document.getElementById("status-en").textContent = p.status.en;
             document.getElementById("status-zh").textContent = p.status.zh;
