@@ -1,117 +1,181 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh">
 <head>
-    <title>MiG-23ML Paper Model - OKB-91</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project - OKB-91</title>
+    <link rel="stylesheet" href="/style-v2.css">
+    <style>
+        .project-detail { color: var(--text-secondary); overflow-wrap: anywhere; }
+        .project-detail > p { line-height: 1.6; }
+        .project-detail strong { color: var(--text-main); }
+        .project-detail > h2 { margin: 24px 0 8px; color: var(--accent); font-size: 24px; }
+        .project-detail > hr { border: 0; border-top: 1px solid var(--border); margin: 26px 0; }
+        .project-detail a { color: var(--accent); text-decoration: underline; }
+        .project-cover { width: min(100%, 900px); height: auto; display: block; margin: 0 auto 24px; border: 1px solid var(--border-soft); border-radius: var(--radius-medium); }
+        .project-cover:not([src]) { display: none; }
+        .project-preview { display: block; width: 100%; height: clamp(22rem, 78vh, 45rem); border: 1px solid var(--border-soft); border-radius: var(--radius-medium); }
+        .project-preview:not([src]) { display: none; }
+    </style>
 </head>
-
 <body>
+<header class="site-header">
 
-<!-- Navigation -->
-<div class="nav">
-    <a href="/index.html">Home</a>
-    <a href="/projects.html">Projects</a>
-    <a href="/archives/main-archives.html">Archives</a>
-    <a href="/about.html">About</a>
+    <div class="nav">
 
-    <button onclick="setLang('en')">EN</button>
-    <button onclick="setLang('zh')">中文</button>
-    <button onclick="setLang('ru')">RU</button>
-</div>
+        <a class="brand" href="/index.html">
 
-<div class="content">
-<div class="project">
+            <div class="brand-mark">★</div>
 
-    <h1 id="name-en" data-lang="en"></h1>
-    <h1 id="name-zh" data-lang="zh" style="display:none;"></h1>
-    <h1 id="name-ru" data-lang="ru" style="display:none;"></h1>
+            <div class="brand-text">
 
-    <img id="cover-image"
-     src=""
-     alt="Project Cover"
-     style="
-        width: 100%;
-        max-width: 900px;
-        display: block;
-        margin: 20px auto;
-        border: 1px solid #d4af37;
-     ">
+                <div class="brand-name">
+                    OKB-91
+                </div>
+
+                <div class="brand-subtitle">
+                    SOVIET & EASTERN BLOC ARCHIVE
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <nav class="main-nav" aria-label="Main navigation">
+
+            <a href="/index.html">
+                Home
+            </a>
+
+            <a href="/projects.html" class="active" aria-current="page">
+                Projects
+            </a>
+
+            <a href="/archives/main-archives.html">
+                Archives
+            </a>
+
+            <a href="/about.html">
+                About
+            </a>
+
+        </nav>
+
+
+        <div class="language-switcher">
+
+            <button type="button" data-set-lang="en">
+                EN
+            </button>
+
+            <button type="button" data-set-lang="zh">
+                中文
+            </button>
+
+            <button type="button" data-set-lang="ru">
+                RU
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+<main class="archive-page project-detail">
+    <header class="directory-heading">
+        <h1 class="directory-title">
+            <span id="name-en" data-lang="en" style="display:none;"></span>
+            <span id="name-zh" data-lang="zh"></span>
+            <span id="name-ru" data-lang="ru" style="display:none;"></span>
+        </h1>
+    </header>
+
+    <img id="cover-image" class="project-cover" alt="Project cover">
 
     <p><strong>Status:</strong>
         <span id="status-en" data-lang="en"></span>
-        <span id="status-zh" data-lang="zh" style="display:none;"></span>
+        <span id="status-zh" data-lang="zh"></span>
         <span id="status-ru" data-lang="ru" style="display:none;"></span>
     </p>
     <p><strong>Scale:</strong> <span id="scale"></span></p>
     <p><strong>Category:</strong>
         <span id="category-en" data-lang="en"></span>
-        <span id="category-zh" data-lang="zh" style="display:none;"></span>
+        <span id="category-zh" data-lang="zh"></span>
         <span id="category-ru" data-lang="ru" style="display:none;"></span>
     </p>
     <p><strong>Affiliation:</strong>
         <span id="affiliation-en" data-lang="en"></span>
-        <span id="affiliation-zh" data-lang="zh" style="display:none;"></span>
+        <span id="affiliation-zh" data-lang="zh"></span>
         <span id="affiliation-ru" data-lang="ru" style="display:none;"></span>
     </p>
     <p><strong>Focus:</strong>
         <span id="focus-en" data-lang="en"></span>
-        <span id="focus-zh" data-lang="zh" style="display:none;"></span>
+        <span id="focus-zh" data-lang="zh"></span>
         <span id="focus-ru" data-lang="ru" style="display:none;"></span>
     </p>
 
     <hr>
 
-    <h2 data-lang="en">Project Description</h2>
-    <h2 data-lang="zh" style="display:none;">项目说明</h2>
+    <h2 data-lang="en" style="display:none;">Project Description</h2>
+    <h2 data-lang="zh">项目说明</h2>
     <h2 data-lang="ru" style="display:none;">Описание проекта</h2>
 
-    <p id="description-en" data-lang="en"></p>
-    <p id="description-zh" data-lang="zh" style="display:none;"></p>
+    <p id="description-en" data-lang="en" style="display:none;"></p>
+    <p id="description-zh" data-lang="zh"></p>
     <p id="description-ru" data-lang="ru" style="display:none;"></p>
 
-    <h2 data-lang="en">Archive Notes</h2>
-    <h2 data-lang="zh" style="display:none;">档案说明</h2>
+    <h2 data-lang="en" style="display:none;">Archive Notes</h2>
+    <h2 data-lang="zh">档案说明</h2>
     <h2 data-lang="ru" style="display:none;">Архивные заметки</h2>
 
-    <p id="notes-en" data-lang="en"></p>
-    <p id="notes-zh" data-lang="zh" style="display:none;"></p>
+    <p id="notes-en" data-lang="en" style="display:none;"></p>
+    <p id="notes-zh" data-lang="zh"></p>
     <p id="notes-ru" data-lang="ru" style="display:none;"></p>
 
     <p>
-        <a href="projects.html">← Back to Projects</a>
+        <a href="/projects.html">← Back to Projects</a>
     </p>
 
     <hr>
 
-    <h2 data-lang="en">Resources</h2>
-    <h2 data-lang="zh" style="display:none;">资源</h2>
+    <h2 data-lang="en" style="display:none;">Resources</h2>
+    <h2 data-lang="zh">资源</h2>
     <h2 data-lang="ru" style="display:none;">Ресурсы</h2>
 
     <p><strong>Document:</strong> <span id="document"></span></p>
     <p><strong>Document Type:</strong>
         <span id="document-type-en" data-lang="en"></span>
-        <span id="document-type-zh" data-lang="zh" style="display:none;"></span>
+        <span id="document-type-zh" data-lang="zh"></span>
         <span id="document-type-ru" data-lang="ru" style="display:none;"></span>
     </p>
     <p><strong>Version Code:</strong> <span id="version-code"></span></p>
 
     <p>
-        <a id="pdf-link" href="#" target="_blank">Open PDF</a>
+        <a id="pdf-link" href="#" target="_blank" rel="noopener">Open PDF</a>
     </p>
 
     <h2>Preview</h2>
 
-    <iframe 
-        id="pdf-preview"
-        width="100%" 
-        height="700px"
-        style="border: 1px solid #d4af37;">
-    </iframe>
+    <iframe id="pdf-preview" class="project-preview" title="PDF preview" loading="lazy"></iframe>
+</main>
+<footer class="site-footer">
 
-</div>
-</div>
+    <div class="footer-content">
+        OKB-91 · ARCHIVE SYSTEM
+    </div>
 
-<script src="script.js"></script>
-
+</footer>
+<script src="/script.js"></script>
+<script>
+    function updateDocumentLanguage() {
+        document.documentElement.lang = ["en", "zh", "ru"].includes(localStorage.getItem("siteLang"))
+            ? localStorage.getItem("siteLang") : "zh";
+    }
+    document.addEventListener("DOMContentLoaded", updateDocumentLanguage);
+    document.addEventListener("click", function (event) {
+        if (event.target.closest("button[data-set-lang]")) updateDocumentLanguage();
+    });
+</script>
 </body>
 </html>
