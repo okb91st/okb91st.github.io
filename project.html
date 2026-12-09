@@ -15,6 +15,10 @@
         .project-cover { width: min(100%, 900px); height: auto; display: block; margin: 0 auto 24px; border: 1px solid var(--border-soft); border-radius: var(--radius-medium); }
         .project-cover:not([src]) { display: none; }
         .project-preview { display: block; width: 100%; height: clamp(22rem, 78vh, 45rem); border: 1px solid var(--border-soft); border-radius: var(--radius-medium); }
+        .project-variants { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+        .project-variants[hidden] { display: none; }
+        .project-variants button { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; color: var(--text-main); background: transparent; cursor: pointer; font: inherit; }
+        .project-variants button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
         .project-preview:not([src]) { display: none; }
     </style>
 </head>
@@ -143,6 +147,17 @@
     <h2 data-lang="zh">资源</h2>
     <h2 data-lang="ru" style="display:none;">Ресурсы</h2>
 
+    <div id="pdf-variants" class="project-variants" hidden>
+        <strong data-lang="en" style="display:none;">Color:</strong>
+        <strong data-lang="zh">配色：</strong>
+        <strong data-lang="ru" style="display:none;">Цвет:</strong>
+        <button type="button" data-pdf-variant="white" aria-pressed="false">
+            <span data-lang="en" style="display:none;">White</span><span data-lang="zh">白版</span><span data-lang="ru" style="display:none;">Белая версия</span>
+        </button>
+        <button type="button" data-pdf-variant="brown" aria-pressed="false">
+            <span data-lang="en" style="display:none;">Brown</span><span data-lang="zh">棕版</span><span data-lang="ru" style="display:none;">Коричневая версия</span>
+        </button>
+    </div>
     <p><strong>Document:</strong> <span id="document"></span></p>
     <p><strong>Document Type:</strong>
         <span id="document-type-en" data-lang="en"></span>
@@ -153,6 +168,9 @@
 
     <p>
         <a id="pdf-link" href="#" target="_blank" rel="noopener">Open PDF</a>
+        <a id="pdf-download" href="#" download hidden>
+            <span data-lang="en" style="display:none;">Download PDF</span><span data-lang="zh">下载 PDF</span><span data-lang="ru" style="display:none;">Скачать PDF</span>
+        </a>
     </p>
 
     <h2>Preview</h2>
@@ -166,7 +184,7 @@
     </div>
 
 </footer>
-<script src="/script.js"></script>
+<script src="/script.js?v=1464d83-variants"></script>
 <script>
     function updateDocumentLanguage() {
         document.documentElement.lang = ["en", "zh", "ru"].includes(localStorage.getItem("siteLang"))

@@ -45,6 +45,13 @@
     },
     "versionCode": "2605",
     "pdfPath": "/files/1-464D-83-white-version-of-2605.pdf",
-    "coverImage": "/images/1-464D-83-cover.png"
+    "coverImage": "/images/1-464D-83-cover.png",
+    "pdfVariants": {
+      "brown": {
+        "document": "1-464D-83-brown-version-of-2605.pdf",
+        "versionCode": "2605",
+        "pdfPath": "/files/1-464D-83-brown-version-of-2605.pdf"
+      }
+    }
   }
 ]

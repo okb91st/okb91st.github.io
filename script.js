@@ -95,16 +95,47 @@ function loadProjectFromJSON() {
             document.getElementById("notes-zh").textContent = p.notes.zh;
             document.getElementById("notes-ru").textContent = p.notes.ru;
 
-            document.getElementById("document").textContent = p.document;
-
             document.getElementById("document-type-en").textContent = p.documentType.en;
             document.getElementById("document-type-zh").textContent = p.documentType.zh;
             document.getElementById("document-type-ru").textContent = p.documentType.ru;
 
-            document.getElementById("version-code").textContent = p.versionCode;
+            const alternatives = p.pdfVariants || {};
+            const choices = document.getElementById("pdf-variants");
+            const buttons = Array.from(choices?.querySelectorAll("[data-pdf-variant]") || []);
+            const enabled = buttons.filter(button => button.dataset.pdfVariant === "white"
+                ? !!alternatives.brown?.pdfPath
+                : !!alternatives[button.dataset.pdfVariant]?.pdfPath);
+            const download = document.getElementById("pdf-download");
 
-            document.getElementById("pdf-link").href = p.pdfPath;
-            document.getElementById("pdf-preview").src = p.pdfPath;
+            function showPdf(key) {
+                const current = key === "brown" && alternatives.brown?.pdfPath ? alternatives.brown : p;
+                document.getElementById("document").textContent = current.document;
+                document.getElementById("version-code").textContent = current.versionCode;
+                document.getElementById("pdf-link").href = current.pdfPath;
+                document.getElementById("pdf-preview").src = current.pdfPath;
+                if (download && enabled.length > 1) {
+                    download.href = current.pdfPath;
+                    download.download = current.document;
+                    download.hidden = false;
+                }
+                const active = current === p ? "white" : key;
+                enabled.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.pdfVariant === active)));
+            }
+
+            if (choices && enabled.length > 1) {
+                choices.hidden = false;
+                enabled.forEach(button => button.addEventListener("click", () => {
+                    const key = button.dataset.pdfVariant;
+                    if (button.getAttribute("aria-pressed") === "true") return;
+                    showPdf(key);
+                    const url = new URL(window.location.href);
+                    if (key === "white") url.searchParams.delete("variant");
+                    else url.searchParams.set("variant", key);
+                    window.history.replaceState(null, "", url);
+                }));
+            }
+
+            showPdf(params.get("variant"));
         });
 }
 
